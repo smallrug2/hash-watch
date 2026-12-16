@@ -25,6 +25,8 @@ import sys
 import time
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 DEFAULT_DB = os.path.join(str(Path.home()), ".hash_watch.json")
 CHUNK = 1024 * 1024  # hash 1 MiB at a time
 
@@ -108,6 +110,7 @@ def check_once(targets, db):
 
 def build_parser(default_db=DEFAULT_DB):
     p = argparse.ArgumentParser(description="Watch files for SHA-256 changes.")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--watch", nargs="+", required=True,
                    help="Files to watch (one or more paths).")
     p.add_argument("--interval", type=float, default=60,
